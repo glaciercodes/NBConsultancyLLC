@@ -15,11 +15,11 @@ jobs:
     steps:
       - uses: actions/checkout@v5
 
-      - name: Unzip and save
+      - name: Unzip to the top level and save
         run: |
-          rm -rf site
-          unzip -q nb-website.zip -d site
+          unzip -oq nb-website.zip
+          git rm -rq --ignore-unmatch site
           git config user.name "${{ github.actor }}"
           git config user.email "${{ github.actor_id }}+${{ github.actor }}@users.noreply.github.com"
-          git add site
+          git add index.html style.css logo.png mark.png favicon.png
           git diff --cached --quiet || (git commit -m "Unzip website" && git push)
